@@ -249,7 +249,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
 .pill a.on{background:#fff;color:var(--ink);font-weight:500;padding:0 14px}
 .pill a.start-link{gap:6px;padding:0 14px;margin-left:4px;background:var(--bg);color:var(--ink);font-weight:500}
 .pill svg{width:14px;height:14px}
-.pill .brand{display:none}
+.pill .brand,.pill .dt{display:none}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pillbtn{transition:none}}
 
@@ -309,6 +309,34 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
   .hero{padding-top:104px}
   section[id]{scroll-margin-top:68px}
   .contact{padding-bottom:112px}
+}
+@media (min-width:900px){
+  /* Desktop: denser layout so the page is shorter */
+  .pill .dt{display:flex}
+  .offer{padding:88px 0}
+  .offer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:0 64px;align-items:start}
+  .offer .eyebrow,.offer h2,.offer .lead{grid-column:1}
+  .offer .found{grid-column:2;grid-row:1 / span 3;margin-top:0;align-self:start}
+  .offer .steps{grid-column:1 / -1;margin-top:56px}
+  .offer h2{font-size:64px}
+  .work{padding:80px 0 88px}
+  .process{padding:80px 0 88px}
+  .stage{padding:26px 0}
+  .includes{padding:80px 0 88px}
+  .pricing{padding:88px 0 80px}
+  .pricing .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;align-items:start}
+  .pricing .phead{grid-column:1}
+  .pricing .pbody{grid-column:2}
+  .pricing .pbody .lead{max-width:none;font-size:18px;margin-top:14px}
+  .pricing .pbody .lead-intro{margin-top:0;font-family:var(--serif);font-size:30px;line-height:1.15;color:var(--ink);letter-spacing:-.01em}
+  .pricing .recap,.pricing .plans,.pricing .extras-head,.pricing .hosting{grid-column:1 / -1}
+  .pricing h2{font-size:64px}
+  .pricing .plans{margin-top:48px}
+  .extras-head{margin-top:72px}
+  .contact{padding:88px 0 96px}
+}
+@media (min-width:1100px){
+  .inc{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
 }
 </style>
 </head>
@@ -416,13 +444,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
 <img class="fog" src="images/fog.jpg" alt="Pine forest and mountains in soft morning fog" width="1600" height="976" loading="lazy">
 
 <section class="pricing" id="pricing"><div class="wrap">
+  <div class="phead">
   <div class="eyebrow">Pricing, two ways to launch</div>
   <h2>Simple, honest pricing, <em>no surprises.</em></h2>
+  </div>
+  <div class="pbody">
   <p class="lead lead-intro">Custom showcase sites built to bring in calls.</p>
   <p class="lead">Your website has one job: make people trust you enough to pick up the phone. I build every site by hand to show your best work and explain your service clearly. No clutter, no features you do not need, nothing to maintain.</p>
   <p class="lead">Already have a booking page or payment link? I will point your visitors straight to it.</p>
   <p class="lead">What you get: a fast, polished site built around your business, with your own web address and everything handed over when it is done. You own it all.</p>
   <p class="lead">One-time pricing. No monthly fees to me. Ongoing care and a Facebook ad campaign are available if you want them.</p>
+  </div>
 
   <div class="recap"><div class="t">Both packages include</div>
     <ul><li>Custom design</li><li>Up to 5 pages</li><li>Mobile-optimized</li><li>Basic SEO</li><li>Google Analytics</li><li>Social media links</li><li>Images</li><li>Website launch</li></ul>
@@ -535,6 +567,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
 <nav class="pill" aria-label="Sections">
   <a class="brand" href="#top">Riveroak Design</a>
   <a href="#offer" data-s="offer" class="on">Offer</a>
+  <a class="dt" href="#work" data-s="work">Work</a>
+  <a class="dt" href="#process" data-s="process">Process</a>
   <a href="#pricing" data-s="pricing">Pricing</a>
   <a href="#contact" data-s="contact">Contact</a>
   <a class="start-link" href="#contact">Start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -545,7 +579,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
 (function(){
   if(!('IntersectionObserver' in window))return;
   var links={};document.querySelectorAll('.pill a[data-s]').forEach(function(a){links[a.dataset.s]=a;});
-  var map={offer:'offer',work:'offer',process:'offer',includes:'offer',pricing:'pricing',contact:'contact'};
+  var map={offer:'offer',work:'work',process:'process',includes:'process',pricing:'pricing',contact:'contact'};
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(!e.isIntersecting)return;
