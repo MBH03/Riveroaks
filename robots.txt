@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mbh03.github.io/Riveroaks/sitemap.xml
+Sitemap: https://riveroakdesign.com/sitemap.xml
