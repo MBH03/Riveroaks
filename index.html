@@ -249,6 +249,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
 .pill a.on{background:#fff;color:var(--ink);font-weight:500;padding:0 14px}
 .pill a.start-link{gap:6px;padding:0 14px;margin-left:4px;background:var(--bg);color:var(--ink);font-weight:500}
 .pill svg{width:14px;height:14px}
+.pill .brand{display:none}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pillbtn{transition:none}}
 
@@ -296,6 +297,19 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
   .contact .base{grid-column:1 / -1}
 }
 @media (min-width:1100px){.projects{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.shot{flex-basis:148px;border-width:5px;border-radius:26px}.shots{gap:12px}.project h3{font-size:30px}}
+@media (min-width:900px){
+  /* Desktop: the floating pill becomes a slim top bar */
+  .pill{top:0;bottom:auto;left:0;right:0;transform:none;max-width:none;width:100%;box-sizing:border-box;height:68px;gap:6px;padding:0 max(40px,calc((100vw - 1040px)/2));border-radius:0;background:rgba(251,247,240,.88);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--rule);box-shadow:none}
+  .pill .brand{display:flex;margin-right:auto;padding:0;height:auto;font-family:var(--serif);font-size:26px;letter-spacing:-.01em;color:var(--ink);background:none}
+  .pill a{height:40px;padding:0 16px;color:var(--muted);font-size:15px}
+  .pill a:hover{color:var(--ink)}
+  .pill a.on{background:none;color:var(--ink);font-weight:500;padding:0 16px;box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
+  .pill a.start-link{margin-left:12px;padding:0 20px;background:var(--ink);color:var(--bg);border-radius:999px;box-shadow:none}
+  .pill a.start-link:hover{color:var(--bg);transform:translateY(-1px)}
+  .hero{padding-top:104px}
+  section[id]{scroll-margin-top:68px}
+  .contact{padding-bottom:112px}
+}
 </style>
 </head>
 <body>
@@ -519,6 +533,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
 </main>
 
 <nav class="pill" aria-label="Sections">
+  <a class="brand" href="#top">Riveroak Design</a>
   <a href="#offer" data-s="offer" class="on">Offer</a>
   <a href="#pricing" data-s="pricing">Pricing</a>
   <a href="#contact" data-s="contact">Contact</a>
